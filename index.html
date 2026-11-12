@@ -1,111 +1,747 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Personal Code — a reading of your name and birthdate</title>
-<meta name="description" content="Your name and your birthdate already hold a pattern. Personal Code reads it back to you.">
-<meta name="theme-color" content="#0B0B0B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="theme.css">
+<title>Personal Code — Discover Your Archetype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font:400 16px/1.65 Inter,system-ui,sans-serif;color:var(--cream);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
-.logo{font:500 1.7rem 'Cormorant Garamond',serif;color:var(--cream);text-decoration:none}
-.logo b{font-weight:500;color:var(--gold)}
-.tag{font-size:.9rem;color:var(--mute)}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1}
-.hero{position:relative;text-align:center;padding:72px 0 44px}.hero::before{content:'';position:absolute;left:50%;top:-30px;width:min(760px,100%);height:300px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(139,79,217,.32),rgba(180,79,214,.1) 55%,transparent);z-index:-1;pointer-events:none}
-.hero h1{font-size:clamp(2.3rem,6.4vw,4.1rem);max-width:15em;margin:0 auto 22px}
-.hero p{color:var(--mute);font-size:1.1rem;max-width:30em;margin:0 auto}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:720px;margin:0 auto;padding:6px 0 22px}@media(max-width:600px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:auto!important;min-height:210px}}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:1/1;gap:18px;padding:26px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
-.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--violet);box-shadow:0 14px 34px #0005,0 0 30px rgba(139,79,217,.4);outline:none}
-.tile.on{border-color:rgba(155,110,230,.8);box-shadow:0 0 26px rgba(139,79,217,.24)}
-.tt{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.tile h3{font:500 1.55rem/1.15 'Cormorant Garamond',serif;color:var(--gold)}
-.tile small{display:block;color:var(--mute);font-size:.93rem;margin-top:4px}
-/* Glass pill-shaped gift tube */
-.pill{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 26px 10px;border-radius:999px;text-align:center;overflow:hidden;color:#FFF6DA;
- background:linear-gradient(180deg,rgba(255,226,140,.38) 0%,rgba(255,193,7,.12) 46%,rgba(255,193,7,.07) 54%,rgba(255,176,0,.24) 100%);
- border:1px solid rgba(255,224,130,.6);
- box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -8px 12px rgba(255,160,0,.22),0 8px 20px rgba(0,0,0,.5),0 0 22px rgba(255,193,7,.14);
- -webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%)}
-.pill::before{content:"";position:absolute;left:12px;right:12px;top:3px;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
-.pill::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
-.pill small{position:relative;margin:0;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#FFC107}
-.pill span{position:relative;font:500 1.12rem/1.2 'Cormorant Garamond',serif;color:#FFF6DA}
-.tile i{color:var(--gold);font-style:normal;font-size:1.3rem}
-.btn.ghost{background:none;border:1px solid var(--violet);color:var(--lavender)}.btn.ghost.off{opacity:.55;cursor:default}
-.addon{margin:34px 0 0;padding:24px;border:1px solid #FFC10766;border-radius:18px;background:var(--card);text-align:center}.addon small{color:var(--yellow);letter-spacing:.14em;font-size:.72rem}.addon h3{font:500 1.7rem 'Cormorant Garamond',serif;color:var(--gold);margin:6px 0 8px}.addon p{color:var(--mute);margin:0 0 16px}.addon .note{margin:12px 0 0;font-size:.82rem}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mute);text-align:left;margin:0 0 14px}.chk input{width:auto;margin:4px 0 0}.chk a{color:var(--lavender)}.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
-.price-note{color:var(--mute);font-size:.9rem;line-height:1.6;margin:12px 0 4px}
-.fine{text-align:center;color:var(--mute);font-size:.86rem;max-width:34em;margin:0 auto;padding-bottom:70px}
-.terms{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.terms span{border:1px solid rgba(155,110,230,.7);color:var(--lavender);border-radius:999px;padding:4px 13px;font-size:.78rem}
-.page{max-width:620px;margin:0 auto;padding:46px 0 80px}
-.back{color:var(--mute);text-decoration:none;font-size:.9rem}
-.back:hover{color:var(--lavender)}
-.page h2{font-size:clamp(2.1rem,5vw,3rem);color:var(--gold);margin:18px 0 8px}
-.lead{color:var(--mute);font-size:1.22rem;line-height:1.6}
-.price{font:500 1.6rem 'Cormorant Garamond',serif;margin:22px 0 4px}
-.price small{font:400 .9rem Inter,system-ui,sans-serif;color:var(--mute)}
-ul.inc{list-style:none;padding:0;margin:14px 0 26px}
-ul.inc li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--cream);font-size:1.05rem}
-ul.inc li:before{content:'✦';color:var(--lavender);margin-right:12px;font-size:.8rem}
-.sample{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:14px;padding:20px 22px;margin:0 0 28px}
-.sample span{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lavender);margin-bottom:8px}
-.sample p{font:italic 500 1.3rem/1.5 'Cormorant Garamond',serif}
-.btn{display:block;width:100%;padding:16px;background:var(--orange);color:var(--ink);border:0;border-radius:12px;font:500 1rem Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:filter .2s}
-.btn:hover{filter:brightness(1.1)}.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}.btn.mini{width:auto;display:inline-block;padding:10px 22px;margin-top:8px}
-.live{max-width:560px;margin:0 auto 26px;border:1px solid rgba(155,110,230,.7);border-radius:16px;padding:16px 20px;text-align:center;background:var(--card);display:grid;gap:4px;justify-items:center}.live small{font-weight:500;letter-spacing:.14em;font-size:.72rem;color:var(--lavender)}.live small.on{color:#fff;background:var(--red);padding:2px 10px;border-radius:999px}.live strong{font:500 1.5rem 'Cormorant Garamond',serif;color:var(--cream)}.live span{color:var(--mute);font-size:.9rem}
-form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:0 0 24px;text-align:center}
-label{display:block;color:var(--mute);font-size:.92rem;margin:0 0 8px}
-input{width:100%;padding:16px;background:var(--field);border:1px solid var(--line);border-radius:12px;color:var(--cream);font:400 1rem Inter,system-ui,sans-serif;margin-bottom:18px}
-input,select{transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,79,217,.32)}
-.dob{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:10px;margin-bottom:18px}
-.dob select{width:100%;padding:16px 34px 16px 14px;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23D4AF37' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:400 1rem Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
-.dob select:hover{border-color:var(--violet)}
-.dob option{background:var(--field);color:var(--cream)}
-.err{color:#e7a8a8;font-size:.9rem;margin:-6px 0 14px}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.hero,.tiles,.page,#out .res{animation:rise .5s ease both}
-.note{color:var(--mute);font-size:.85rem;margin-top:14px}
-#out .res{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:26px;margin-bottom:20px}
-#out h3{font:500 1.9rem 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:12px}
-#out p{margin:0 0 12px}
-#out b{color:var(--gold);font-weight:500}
-.voices{padding:10px 0 80px}.voices h2{text-align:center;font-size:2rem;color:var(--gold);margin-bottom:6px}.voices>p{text-align:center;color:var(--mute);margin:0 0 26px}
-.vc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.plac{background:#F5F2EB;color:#222222;border-radius:4px;padding:26px 24px;border-top:3px solid var(--violet);box-shadow:0 18px 40px #0006}
-.plac p{font:italic 500 1.2rem/1.5 'Cormorant Garamond',serif;margin:0 0 14px}.plac small{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#6B6863}
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;background:linear-gradient(135deg,#8B4FD9,#5B2BA8);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:500 .92rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px #0008;transition:transform .2s}.fab:hover{transform:translateY(-2px)}
-#panel{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));z-index:21;width:min(380px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--violet);border-radius:18px;padding:22px;box-shadow:0 24px 60px #000a;animation:rise .3s ease both}
-#panel h3{font:500 1.6rem 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:4px}#panel .note{margin:0 0 14px}
-#panel input,#panel select,#panel textarea{width:100%;padding:12px 14px;margin-bottom:10px;background:var(--field);border:1px solid var(--line);border-radius:10px;color:var(--cream);font:400 .95rem Inter,system-ui,sans-serif}
-#panel textarea{min-height:110px;resize:vertical}#panel input:focus,#panel select:focus,#panel textarea:focus{outline:none;border-color:var(--violet)}
-#panel .chk{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;margin-bottom:12px}#panel .chk input{width:auto;margin:3px 0 0}
-#x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--mute);font-size:1.5rem;cursor:pointer}
-footer{border-top:1px solid var(--line);padding:26px 0 36px;color:var(--mute);font-size:.82rem;text-align:center}
-footer a{color:var(--mute)}
-@media(max-width:560px){.tag{display:none}.hero{padding:48px 0 30px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  :root {
+    --ink: #241A2C;
+    --ink-deep: #1B1322;
+    --panel: #2F2338;
+    --panel-2: #3A2C46;
+    --hair: #4A3A56;
+    --brass: #C7A25C;
+    --brass-dim: #9A7638;
+    --plum: #B06C7C;
+    --text: #F4EEE3;
+    --text-dim: #C9BFB0;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --quote: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    background-image: radial-gradient(ellipse at top, var(--ink-deep) 0%, var(--ink) 60%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .wrap-narrow { max-width: 600px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    padding: 22px env(safe-area-inset-right,0) 22px env(safe-area-inset-left,0);
+    border-bottom: 1px solid var(--hair);
+  }
+  .brand {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .brand-mark {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-mark span { color: var(--brass); }
+  .brand-tag {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .hero {
+    padding: 72px 0 48px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.12;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  .hero p.lede {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    padding: 32px;
+  }
+
+  .form-card { margin: 40px auto 0; }
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .field { margin-bottom: 20px; }
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    background: var(--ink);
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+    padding: 13px 14px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px rgba(199,154,68,0.18);
+  }
+  input::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+
+  .btn {
+    display: inline-block;
+    background: var(--brass);
+    color: #241A2C;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: background 120ms ease;
+  }
+  .btn:hover { background: #D6AC5C; }
+  .btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--hair);
+  }
+  .btn-ghost:hover { background: var(--panel-2); }
+  .disclaimer {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  #reading { display: none; padding: 20px 0 80px; }
+  .reading-head { text-align: center; padding: 40px 0 8px; }
+  .reading-head .for {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .reading-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 38px);
+    margin: 0 0 6px;
+  }
+  .reading-head .sub { color: var(--text-dim); font-size: 15px; }
+
+  .ledger { margin-top: 36px; border-left: 1px solid var(--hair); }
+  .entry {
+    position: relative;
+    padding: 6px 0 40px 36px;
+  }
+  .entry:last-child { padding-bottom: 8px; }
+  .entry .num {
+    position: absolute;
+    left: -19px;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--brass-dim);
+    color: var(--brass);
+    font-family: var(--serif);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .entry .question {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+    margin-bottom: 6px;
+  }
+  .entry .archetype {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+  .entry .archetype .n {
+    color: var(--brass);
+    font-size: 16px;
+    font-weight: 400;
+    margin-left: 8px;
+  }
+  .entry .body {
+    background: var(--panel);
+    border: 1px solid var(--hair);
+    color: var(--text-dim);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 10px;
+  }
+  .entry .body p { margin: 0 0 10px; font-size: 15px; }
+  .entry .body p:last-child { margin-bottom: 0; }
+  .entry .body .tension-label {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--brass);
+    margin-top: 12px;
+    margin-bottom: 3px;
+  }
+
+  .reflect-card {
+    background: var(--panel-2);
+    border: 1px solid var(--plum);
+    border-radius: 12px;
+    padding: 26px;
+    margin-top: 8px;
+  }
+  .reflect-card .question {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+    margin-bottom: 6px;
+  }
+  .reflect-card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 12px;
+  }
+  .reflect-card .prompt {
+    font-family: var(--quote);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text);
+    font-size: 16px;
+    border-left: 2px solid var(--plum);
+    padding-left: 14px;
+  }
+
+  .pricing.wrap { max-width: 880px; }
+  .pricing { padding: 8px 0 90px; }
+  .pricing h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    text-align: center;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .pricing .sub-h { text-align: center; color: var(--text-dim); font-size: 15px; margin-bottom: 34px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 680px) { .tiers { grid-template-columns: 1fr; } }
+  .tier {
+    background: var(--panel);
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+  }
+  .tier.featured { border-color: var(--brass-dim); }
+  .tier .name { font-family: var(--serif); font-size: 19px; margin: 0 0 4px; }
+  .tier .tagline { font-size: 13px; color: var(--text-dim); line-height: 1.4; margin: 0 0 14px; min-height: 34px; }
+  .tier .price { font-size: 26px; font-family: var(--serif); color: var(--brass); margin-bottom: 14px; }
+  .tier .price small { font-size: 13px; color: var(--text-dim); font-family: var(--sans); }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 20px; flex-grow: 1; }
+  .tier li {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    padding: 7px 0;
+    border-top: 1px solid var(--hair);
+  }
+  .tier li:first-child { border-top: none; }
+
+  .tier .teaser {
+    font-family: var(--quote);
+    font-size: 14px;
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--text-dim);
+    border-top: 1px solid var(--hair);
+    padding-top: 12px;
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+  .tier .teaser strong { color: var(--brass); font-style: normal; }
+
+  a.btn { display: block; text-decoration: none; text-align: center; }
+  .seal-band {
+    margin-top: 18px;
+    background: var(--ink-deep);
+    border: 1px solid var(--brass-dim);
+    border-radius: 12px;
+    padding: 26px 24px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .seal-band .seal-copy { flex: 1 1 320px; }
+  .seal-band .label { font-size: 11.5px; letter-spacing: 0.14em; color: var(--brass); margin-bottom: 6px; font-weight: 600; }
+  .seal-band h3 { margin: 0 0 6px; font-family: var(--serif); }
+  .seal-band p { margin: 0; font-size: 14px; color: var(--text-dim); }
+  .seal-band .seal-buy { flex: 0 0 auto; text-align: center; }
+  .seal-band .seal-buy .price { color: var(--brass); font-family: var(--serif); margin-bottom: 10px; }
+  .seal-band a.btn { display: inline-block; width: auto; padding: 13px 26px; }
+
+  footer {
+    border-top: 1px solid var(--hair);
+    padding: 30px 0 calc(30px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12.5px;
+  }
+  footer a { color: var(--text-dim); }
+
+  .hidden { display: none; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; gap: 0; } }
+  .opt { color: var(--text-dim); opacity: .75; font-size: 12px; }
+  label.check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dim); margin: -6px 0 14px; cursor: pointer; }
+  label.check input { accent-color: var(--brass); width: 16px; height: 16px; }
+  input[type="time"] { width: 100%; background: var(--ink); border: 1px solid var(--hair); border-radius: 8px; padding: 13px 14px; color: var(--text); font-family: var(--sans); font-size: 15px; }
+  input[type="time"]:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(199,154,68,0.18); }
+  input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+  input:disabled { opacity: .45; }
+  .hint { font-size: 12.5px; color: var(--text-dim); margin: 0 0 18px; line-height: 1.5; }
+  .brand-mark { font-size: 27px; font-weight: 500; }
+  .hero h1 { font-size: clamp(40px, 6.6vw, 62px); line-height: 1.06; font-weight: 500; letter-spacing: -0.005em; }
+  .hero p.lede { font-size: 18px; }
+  .pricing h2 { font-size: 36px; font-weight: 500; }
+  .tier .name { font-size: 26px; font-weight: 500; }
+  .tier .price { font-size: 32px; font-weight: 500; }
+  .tier .price small { font-size: 12.5px; }
+  .tier .tagline { min-height: 0; }
+  .tier .teaser { font-size: 15.5px; font-style: italic; }
+  .entry .archetype { font-size: 27px; font-weight: 500; }
+  .reading-head h2 { font-size: clamp(34px, 5vw, 46px); font-weight: 500; }
+  .reflect-card h3 { font-size: 26px; font-weight: 500; }
+  .seal-band h3 { font-size: 28px; font-weight: 500; }
+  .seal-band .seal-buy .price { font-size: 36px; }
+  .tier .price, .seal-band .seal-buy .price { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#/">Personal<b>Code</b></a><span class="tag">a self-discovery reading</span></div></header>
-<main class="wrap" id="app"></main>
-<button class="fab" id="fab" hidden>Share your story</button>
-<div id="panel" role="dialog" aria-label="Share feedback" hidden><button id="x" aria-label="Close">×</button><h3>Share with us</h3><p class="note">A suggestion, or a story of what changed for you. Please leave out private or sensitive details. Your message is stored so we can read it; see the Privacy Policy.</p>
-<form id="fb"><select id="ty" aria-label="Type"><option value="story">A story or testimonial</option><option value="suggestion">A suggestion</option></select><textarea id="ms" maxlength="1000" required placeholder="Write here…"></textarea><input id="fn" maxlength="40" placeholder="First name (optional)" autocomplete="given-name"><input id="fe" type="email" maxlength="120" placeholder="Email, only if you want a reply (optional)" autocomplete="email"><input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="chk"><input id="fa" type="checkbox" required> <span>I am 18 or older, and I have read the <a href="privacy.html">Privacy Policy</a>.</span></label><label class="chk"><input id="fc" type="checkbox"> You may show my words publicly with my first name, if you choose them (stories only).</label><button class="btn">Send</button><p id="fs" class="note" style="margin-top:10px"></p></form></div>
-<footer><div class="wrap">Personal Code offers symbolic readings meant for reflection and entertainment. It is not medical, psychological, financial, or legal advice, and no reading here is a certain or unavoidable outcome. You must be 18 or older to use it.<br><span id="op"></span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a></div></footer>
-<script src="astronomy.min.js"></script>
-<script src="site-config.js"></script>
-<script src="app.js"></script>
+
+<header class="top">
+  <div class="brand">
+    <a href="#" class="brand-mark" onclick="showLanding();return false;">Personal<span>Code</span></a>
+    <div class="brand-tag">a self-discovery reading</div>
+  </div>
+</header>
+
+<main id="landing">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Your name and your birthdate already hold a pattern.</h1>
+      <p class="lede">Personal Code reads that pattern back to you — not as fate, but as a starting point for reflection.</p>
+
+      <div class="card form-card wrap-narrow" style="max-width:520px;">
+        <div class="field">
+          <label for="fullname">Your full name (as given at birth)</label>
+          <input type="text" id="fullname" placeholder="e.g. Amara Grace Whitfield" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="dob">Your date of birth</label>
+          <input type="date" id="dob">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="btime">Birth time <span class="opt">(optional)</span></label>
+            <input type="time" id="btime">
+          </div>
+          <div class="field">
+            <label for="bplace">Birth place <span class="opt">(optional)</span></label>
+            <input type="text" id="bplace" placeholder="City, country" autocomplete="off">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="btime-unknown"> I don’t know my birth time</label>
+        <div class="hint">Your birth time and place let a full reading place your Rising sign and time the seasons of your life. If you don’t know your birth time, we use sunrise at your birth place, a standard stand-in. The free preview doesn’t need either.</div>
+        <button class="btn" onclick="generateReading()">Reveal my Personal Code</button>
+        <div class="disclaimer">Free 2-part preview. For reflection and entertainment — not a substitute for professional advice.</div>
+      </div>
+    </section>
+
+    <section class="pricing wrap" id="codes">
+      <h2>Go deeper when you’re ready</h2>
+      <div class="sub-h">One payment, no recurring charges. Each code is prepared from your birth details and delivered to you as a PDF by email.</div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="name">Core Code</div>
+          <div class="tagline">A foundational blueprint: the placements and numbers at the heart of you.</div>
+          <div class="price">$50<small> · next 3 months</small></div>
+          <ul>
+            <li>Your primary birth chart placements</li>
+            <li>Your core numerology numbers</li>
+            <li>Dominant traits and hidden strengths</li>
+            <li>Your life path purpose</li>
+            <li>Your current energetic cycles</li>
+          </ul>
+          <div class="teaser">Your blueprint shows who you are. How you love, work and move through the year ahead is what <strong>Signature Code</strong> reads.</div>
+          <a class="btn btn-ghost" href="https://paystack.shop/pay/core-code" target="_blank" rel="noopener">Get Core Code — $50</a>
+        </div>
+        <div class="tier featured">
+          <div class="name">Signature Code</div>
+          <div class="tagline">An expanded deep dive into your personal evolution.</div>
+          <div class="price">$100<small> · next 6 months</small></div>
+          <ul>
+            <li>Everything in Core Code</li>
+            <li>Full core code analysis</li>
+            <li>Relationship dynamics</li>
+            <li>Career alignments</li>
+            <li>Upcoming planetary transits</li>
+            <li>Guidance for your current personal year</li>
+          </ul>
+          <div class="teaser">Want your whole chart explained, your karmic lessons named and every month of the year mapped? That is <strong>Deep Code</strong>.</div>
+          <a class="btn" href="https://paystack.shop/pay/signature-code" target="_blank" rel="noopener">Get Signature Code — $100</a>
+        </div>
+        <div class="tier">
+          <div class="name">Deep Code</div>
+          <div class="tagline">The complete roadmap, from your chart to your next twelve months.</div>
+          <div class="price">$150<small> · next 12 months</small></div>
+          <ul>
+            <li>Everything in Signature Code</li>
+            <li>End-to-end natal chart breakdown</li>
+            <li>Your soul archetype</li>
+            <li>Your karmic lessons</li>
+            <li>Compatibility patterns</li>
+            <li>A complete month-by-month framework</li>
+          </ul>
+          <div class="teaser">The complete picture: every placement, every pattern, every month.</div>
+          <a class="btn btn-ghost" href="https://paystack.shop/pay/deep-code" target="_blank" rel="noopener">Get Deep Code — $150</a>
+        </div>
+      </div>
+      <div class="seal-band">
+        <div class="seal-copy">
+          <div class="label">THE BLACK &amp; GOLD SEAL</div>
+          <h3>A private letter, written for you.</h3>
+          <p>Your power, your desires and your blueprint, written from your name, your birthdate and your birth place, with the seasons of your life mapped in plain language. Delivered as a PDF to keep.</p>
+        </div>
+        <div class="seal-buy">
+          <div class="price">$200</div>
+          <a class="btn" href="https://paystack.shop/pay/tdp49dlj-j" target="_blank" rel="noopener">Claim my Seal</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section id="reading">
+  <div class="wrap">
+    <div class="reading-head">
+      <div class="for">A reading for</div>
+      <h2 id="r-name">—</h2>
+      <div class="sub" id="r-sub">—</div>
+    </div>
+
+    <div class="ledger" id="ledger"></div>
+
+    <div class="reflect-card" style="margin-top:0;">
+      <div class="question">WHAT DO I DO WITH IT?</div>
+      <h3>Reflection</h3>
+      <p id="r-synthesis" style="color:var(--text-dim); font-size:15px; margin:0 0 16px;"></p>
+      <div class="prompt" id="r-prompt">—</div>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a class="btn btn-ghost" style="width:auto; padding:12px 26px; display:inline-block;" href="https://paystack.shop/pay/core-code" target="_blank" rel="noopener">See Core Code — $50</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Personal Code offers symbolic, reflective readings drawn from numerology traditions. It is not medical, psychological, financial, or legal advice, and no reading here should be read as a certain or unavoidable outcome.</div>
+  <div class="wrap" style="margin-top:10px;"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a></div>
+</footer>
+
+<script>
+const LETTER_VALUES = {
+  a:1,j:1,s:1, b:2,k:2,t:2, c:3,l:3,u:3, d:4,m:4,v:4,
+  e:5,n:5,w:5, f:6,o:6,x:6, g:7,p:7,y:7, h:8,q:8,z:8, i:9,r:9
+};
+const VOWELS = new Set(['a','e','i','o','u']);
+const MASTERS = new Set([11,22,33]);
+
+function digitSum(n) {
+  return String(Math.abs(n)).split('').reduce((s,d)=>s+Number(d),0);
+}
+function reduceNum(n) {
+  while (n > 9 && !MASTERS.has(n)) n = digitSum(n);
+  return n;
+}
+function reduceKeepZero(n) {
+  if (n === 0) return 0;
+  return reduceNum(n);
+}
+
+function lifePathNumber(dateStr) {
+  const [y,m,d] = dateStr.split('-').map(Number);
+  const rm = reduceNum(m);
+  const rd = reduceNum(d);
+  const ry = reduceNum(digitSum(y));
+  return reduceNum(rm + rd + ry);
+}
+function nameLetters(name) {
+  return name.toLowerCase().replace(/[^a-z]/g,'').split('');
+}
+function expressionNumber(name) {
+  const letters = nameLetters(name);
+  const total = letters.reduce((s,ch)=> s + (LETTER_VALUES[ch]||0), 0);
+  return reduceNum(total);
+}
+function soulUrgeNumber(name) {
+  const letters = nameLetters(name).filter(ch => VOWELS.has(ch));
+  const total = letters.reduce((s,ch)=> s + (LETTER_VALUES[ch]||0), 0);
+  return reduceKeepZero(total) || total; // fallback if no vowels somehow
+}
+function personalityNumber(name) {
+  const letters = nameLetters(name).filter(ch => !VOWELS.has(ch));
+  const total = letters.reduce((s,ch)=> s + (LETTER_VALUES[ch]||0), 0);
+  return reduceKeepZero(total) || total;
+}
+function personalYearNumber(dateStr, currentYear) {
+  const [, m, d] = dateStr.split('-').map(Number);
+  const rm = reduceNum(m);
+  const rd = reduceNum(d);
+  const ry = reduceNum(digitSum(currentYear));
+  return reduceNum(rm + rd + ry);
+}
+
+const NUM = {
+  1: { archetype:"The Trailblazer",
+    direction:"Your profile places symbolic emphasis on initiative — starting things, going first, and shaping direction rather than following one already drawn.",
+    drive:"Underneath the surface, you may resonate with a pull toward independence: a need to know your choices are genuinely your own.",
+    toolkit:"You may bring a natural capacity to originate — ideas, plans, or momentum that others later build on.",
+    signal:"Others often experience you as decisive and self-directed, someone who moves rather than waits to be moved.",
+    tension:"You may benefit from inviting collaboration in early, so independence doesn't tip into isolation.",
+    reflection:"Where in your life are you leading, and where might you be leading alone by habit rather than by choice?"
+  },
+  2: { archetype:"The Harmonizer",
+    direction:"Your profile places symbolic emphasis on connection — reading a room, balancing competing needs, and finding the shape that lets people work together.",
+    drive:"You may resonate with a quiet desire for closeness and fairness, wanting relationships that feel genuinely mutual.",
+    toolkit:"You may bring tact, patience, and an instinct for what a situation needs to stay peaceful and workable.",
+    signal:"Others often experience you as easy to be around — attentive, diplomatic, and unlikely to force a conflict.",
+    tension:"You may benefit from voicing your own needs directly, so harmony doesn't come at your own expense.",
+    reflection:"Where have you kept the peace at a cost you haven't fully named to yourself?"
+  },
+  3: { archetype:"The Storyteller",
+    direction:"Your profile places symbolic emphasis on expression — turning what you notice and feel into words, images, or ideas other people can receive.",
+    drive:"You may resonate with a need to be heard and to bring lightness or meaning into rooms that feel flat.",
+    toolkit:"You may bring wit, imagination, and an ease with communication that draws people in.",
+    signal:"Others often experience you as animated and engaging, someone whose energy is easy to feel.",
+    tension:"You may benefit from following an idea through to completion, so expression turns into something finished, not just started.",
+    reflection:"What have you been meaning to say, make, or finish — and what's actually stopping you?"
+  },
+  4: { archetype:"The Architect",
+    direction:"Your profile places symbolic emphasis on structure — building things that last, in a methodical order, on a foundation that can hold weight.",
+    drive:"You may resonate with a need for stability and for knowing exactly where things stand.",
+    toolkit:"You may bring discipline, reliability, and a talent for organizing complexity into something workable.",
+    signal:"Others often experience you as dependable — the person a plan can actually rest on.",
+    tension:"You may benefit from building in flexibility on purpose, so structure doesn't harden into rigidity.",
+    reflection:"Where has 'the right way to do it' quietly become the only way you'll allow?"
+  },
+  5: { archetype:"The Wayfinder",
+    direction:"Your profile places symbolic emphasis on movement — change, variety, and a resistance to anything that starts to feel permanent too soon.",
+    drive:"You may resonate with a deep need for freedom, and a restlessness when life narrows too far.",
+    toolkit:"You may bring adaptability and a willingness to try what hasn't been tried, in yourself or in a situation.",
+    signal:"Others often experience you as magnetic and unpredictable, someone who makes a room feel less static.",
+    tension:"You may benefit from creating enough freedom within commitments to avoid feeling trapped, rather than avoiding commitment altogether.",
+    reflection:"What commitment have you been avoiding not because it's wrong for you, but because it feels like a cage?"
+  },
+  6: { archetype:"The Steward",
+    direction:"Your profile places symbolic emphasis on responsibility — caring for people, spaces, and commitments that others rely on.",
+    drive:"You may resonate with a need to be useful and to make things better for the people close to you.",
+    toolkit:"You may bring warmth, reliability, and a genuine talent for making others feel looked after.",
+    signal:"Others often experience you as the one who shows up, remembers details, and holds things together.",
+    tension:"You may benefit from setting boundaries around your caretaking, so it doesn't crowd out care for yourself.",
+    reflection:"Whose needs have you been carrying that were never actually handed to you?"
+  },
+  7: { archetype:"The Seeker",
+    direction:"Your profile places symbolic emphasis on understanding — going beneath the surface of things to find out what's actually true.",
+    drive:"You may resonate with a pull toward solitude and depth, and a discomfort with answers that feel too easy.",
+    toolkit:"You may bring analytical clarity and a capacity for focus that others sometimes find hard to reach.",
+    signal:"Others often experience you as private and thoughtful, someone who reveals more slowly than most.",
+    tension:"You may benefit from staying engaged with others while you think things through, so depth doesn't turn into isolation.",
+    reflection:"What question have you been sitting with alone that might move faster with someone else in the room?"
+  },
+  8: { archetype:"The Strategist",
+    direction:"Your profile places symbolic emphasis on achievement — ambition, resource management, and building something with real, measurable weight.",
+    drive:"You may resonate with a need to be capable and in command of outcomes, especially where money or authority is involved.",
+    toolkit:"You may bring focus, judgment, and a practical instinct for turning effort into results.",
+    signal:"Others often experience you as competent and authoritative, someone who gets things done.",
+    tension:"You may benefit from redefining success beyond results alone, so ambition leaves room for ease.",
+    reflection:"If you'd already achieved the goal you're chasing, what would you actually feel — and is that feeling available to you now?"
+  },
+  9: { archetype:"The Torchbearer",
+    direction:"Your profile places symbolic emphasis on completion — closing chapters well and contributing to something larger than yourself.",
+    drive:"You may resonate with a pull toward compassion and a wide view, caring about people beyond your immediate circle.",
+    toolkit:"You may bring generosity, perspective, and an ability to let go of what's no longer serving you.",
+    signal:"Others often experience you as wise and a little bit removed, someone who sees the bigger picture.",
+    tension:"You may benefit from finishing chapters fully and deliberately, so release doesn't turn into avoidance.",
+    reflection:"What are you still holding onto past the point it stopped serving you?"
+  },
+  11: { archetype:"The Luminary",
+    direction:"Your profile places symbolic emphasis on insight — a heightened sensitivity to what others miss, paired with a pull toward meaning.",
+    drive:"You may resonate with intense inner experiences, and a need to translate what you sense into something others can use.",
+    toolkit:"You may bring intuition and inspiration that can move people, when it's grounded in something concrete.",
+    signal:"Others often experience you as perceptive, sometimes intense, and not quite like anyone else in the room.",
+    tension:"You may benefit from grounding your insight in practical steps, so vision has a way of becoming real.",
+    reflection:"What have you sensed clearly but never actually acted on?"
+  },
+  22: { archetype:"The Master Builder",
+    direction:"Your profile places symbolic emphasis on large-scale vision — turning an ambitious idea into something structurally real.",
+    drive:"You may resonate with a need to build things that outlast you, at a scale beyond the everyday.",
+    toolkit:"You may bring the rare combination of big vision and practical discipline to carry it out.",
+    signal:"Others often experience you as capable of more than most people attempt, and they may lean on that.",
+    tension:"You may benefit from pacing big plans deliberately, so ambition doesn't outrun what you can actually sustain.",
+    reflection:"What is the largest thing you're building right now, and is its foundation as solid as its scale demands?"
+  },
+  33: { archetype:"The Guide",
+    direction:"Your profile places symbolic emphasis on selfless guidance — showing up for others in a way that asks little in return.",
+    drive:"You may resonate with a deep need to nurture and to teach, often putting others' growth ahead of your own.",
+    toolkit:"You may bring compassion and patience that make people feel genuinely supported.",
+    signal:"Others often experience you as a steady, caring presence they can lean on.",
+    tension:"You may benefit from letting yourself receive support too, not only give it.",
+    reflection:"Who in your life has actually been allowed to take care of you?"
+  }
+};
+
+const CHAPTER = {
+  1: { name:"A Chapter of New Beginnings", body:"This period symbolically favors starting rather than maintaining — planting something new, even if it's small, rather than polishing what already exists." },
+  2: { name:"A Chapter of Patience", body:"This period symbolically favors cooperation and timing over force — letting things develop at their own pace, often alongside other people." },
+  3: { name:"A Chapter of Expression", body:"This period symbolically favors putting yourself forward — speaking up, creating, and connecting more visibly than usual." },
+  4: { name:"A Chapter of Groundwork", body:"This period symbolically favors discipline and structure — doing the unglamorous work that a future chapter will stand on." },
+  5: { name:"A Chapter of Change", body:"This period symbolically favors movement and flexibility — unexpected turns that are easier to work with than resist." },
+  6: { name:"A Chapter of Responsibility", body:"This period symbolically favors home, relationships, and commitments that ask for your attention and care." },
+  7: { name:"A Chapter of Reflection", body:"This period symbolically favors slowing down and looking inward, even when the pace around you doesn't." },
+  8: { name:"A Chapter of Momentum", body:"This period symbolically favors ambition and results — a stretch where effort tends to show up more visibly in outcomes." },
+  9: { name:"A Chapter of Release", body:"This period symbolically favors closing things out — finishing, letting go, and clearing space before something new arrives." }
+};
+
+let lastResult = null;
+
+function showLanding() {
+  document.getElementById('landing').style.display = '';
+  document.getElementById('reading').style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function entryHTML(num, question, catKey, synthesisNoteId) {
+  const info = NUM[num];
+  return `
+    <div class="entry">
+      <div class="num">${num}</div>
+      <div class="question">${question}</div>
+      <div class="archetype">${info.archetype}<span class="n">— Number ${num}</span></div>
+      <div class="body">
+        <p>${info[catKey]}</p>
+        ${catKey === 'direction' ? `<div class="tension-label">GROWTH EDGE</div><p>${info.tension}</p>` : ''}
+      </div>
+    </div>`;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var unknown = document.getElementById('btime-unknown');
+  var time = document.getElementById('btime');
+  unknown.addEventListener('change', function () {
+    time.disabled = unknown.checked;
+    if (unknown.checked) time.value = '';
+  });
+});
+
+function generateReading() {
+  const nameInput = document.getElementById('fullname').value.trim();
+  const dobInput = document.getElementById('dob').value;
+
+  if (!nameInput || nameInput.replace(/[^a-zA-Z]/g,'').length < 2) {
+    alert('Please enter your full name.');
+    return;
+  }
+  if (!dobInput) {
+    alert('Please enter your date of birth.');
+    return;
+  }
+
+  const lifePath = lifePathNumber(dobInput);
+  const expression = expressionNumber(nameInput);
+  const soulUrge = soulUrgeNumber(nameInput);
+  const personality = personalityNumber(nameInput);
+  const currentYear = new Date().getFullYear();
+  const personalYear = personalYearNumber(dobInput, currentYear);
+
+  lastResult = { nameInput, lifePath, expression, soulUrge, personality, personalYear };
+  try {
+    sessionStorage.setItem('pc_details', JSON.stringify({
+      name: nameInput, dob: dobInput,
+      time: document.getElementById('btime-unknown').checked ? '' : document.getElementById('btime').value,
+      timeUnknown: document.getElementById('btime-unknown').checked,
+      place: document.getElementById('bplace').value.trim()
+    }));
+  } catch (err) {}
+
+  document.getElementById('r-name').textContent = nameInput;
+  const dobDate = new Date(dobInput + 'T00:00:00');
+  document.getElementById('r-sub').textContent = `Life Direction ${lifePath} · ${NUM[lifePath].archetype}`;
+
+  const ledger = document.getElementById('ledger');
+  ledger.innerHTML =
+    entryHTML(lifePath, "WHO AM I?", 'direction') +
+    entryHTML(soulUrge, "WHAT DRIVES ME?", 'drive');
+  ledger.innerHTML += `
+    <div class="entry">
+      <div class="num">＋</div>
+      <div class="question">WHAT DO I BRING? · HOW DO OTHERS EXPERIENCE ME? · WHAT CHAPTER AM I IN?</div>
+      <div class="archetype">Included in Core Code and above</div>
+      <div class="body">
+        <p>Your Natural Toolkit, Outer Signal and Current Chapter readings, every growth edge, and a surprise waiting on the other side of checkout are part of Core Code and above.</p>
+      </div>
+    </div>`;
+
+  document.getElementById('r-synthesis').textContent =
+    `Numbers describe a pattern, not a verdict. What you do with ${NUM[lifePath].archetype.toLowerCase()} energy and ${NUM[soulUrge].archetype.toLowerCase()} drive is still entirely up to you.`;
+  document.getElementById('r-prompt').textContent = NUM[lifePath].reflection;
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('reading').style.display = 'block';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+</script>
 </body>
 </html>

@@ -1,35 +1,99 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy Policy — Personal Code</title><meta name="description" content="How Personal Code handles your information.">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="legal.css"></head>
-<body><header><div class="wrap"><a class="logo" href="/">Personal<b>Code</b></a></div></header><main class="wrap">
-<h1>Privacy Policy</h1>
-<p class="meta">Last updated: <span data-op="updated"></span></p>
-<h2>1. Who We Are</h2>
-<p>Personal Code is operated by <strong data-op="operatorName"></strong>, based in <strong data-op="country"></strong>. You can reach us at <strong data-op="contactEmail"></strong> for any questions regarding your information.</p>
-<h2>2. Who May Use the Service</h2>
-<p>Personal Code is for people aged 18 or older. Before you generate a reading, pay, or send us a message, we ask you to tick a box confirming you are 18 or older. We do not check ages or ask for identity documents. If you are under 18, please do not use the service. If we learn that someone under 18 has used it, we will delete what we hold about them.</p>
-<h2>3. What Stays on Your Device</h2>
-<p>The name, date of birth, birth time, and birthplace you type to build a reading are used inside your browser to work out your reading. We do not receive or store them, with one exception: if you enter a birthplace, its text is sent to our server, which asks OpenStreetMap&rsquo;s Nominatim service for its coordinates. Nothing else you entered is sent. We cache the place text and its coordinates for up to 30 days to reduce repeat lookups. The PDF you download is created on your device.</p>
-<h2>4. What We and Our Providers Collect</h2>
-<p>We collect minimal personal data necessary to process transactions, fulfil orders, and maintain a secure platform:</p>
-<ul><li><strong>Payment Processing:</strong> All payments are processed securely through our payment provider, Paystack. Paystack collects billing details, contact information, and transaction data directly under their own privacy policy. We receive transaction confirmations to give you access, handle customer support, execute refunds, and maintain accounting records, but we never store raw payment credentials on our servers.</li>
-<li><strong>User Feedback:</strong> If you send us feedback or suggestions, we collect your message, feedback category, optional name and contact details, whether you allow public display, and the submission time, to evaluate your input and respond where appropriate.</li>
-<li><strong>Site Security &amp; Infrastructure:</strong> Our hosting provider, Cloudflare, processes standard server logs (including IP addresses) to deliver pages reliably and protect the site from abuse. For the same purpose, short-lived request counters tied to your IP address are kept for up to 10 minutes to limit repeated requests.</li></ul>
-<p>We do not use advertising or analytics trackers, we do not set tracking cookies, and we do not load fonts or scripts from third-party servers. We do not sell your information.</p>
-<h2>5. Who We Share It With</h2>
-<p>We share minimal data with trusted third-party service providers to run our platform: <strong>Paystack</strong> (payment processing), <strong>Cloudflare</strong> (hosting and security), and <strong>OpenStreetMap Nominatim</strong> (birthplace coordinate lookup). These providers process data in accordance with their respective privacy standards and applicable international laws. We only disclose information further if required by law or to protect the service from misuse.</p>
-<h2>6. How Long We Keep It</h2>
-<ul><li><strong>Payment Records:</strong> Retained in our Paystack merchant dashboard as long as necessary for support, accounting, and legal compliance.</li>
-<li><strong>Feedback Submissions:</strong> Retained until you request deletion or until we clean up stored records.</li>
-<li><strong>Birthplace Lookups:</strong> Cached for up to 30 days to optimise search performance.</li>
-<li><strong>Request Counters:</strong> Kept for up to 10 minutes.</li></ul>
-<h2>7. Your Choices</h2>
-<p>You may email us at any time to ask what information we hold about you, request corrections, or ask to delete a submitted feedback message. Paystack holds its own transaction records, and you may contact Paystack directly regarding those details. If you are unhappy with how we handle your information, you may also contact the data protection authority in your country.</p>
-<h2>8. Security</h2>
-<p>The site is served over HTTPS, uses security headers, keeps payment keys securely on the server (out of the browser), and restricts administrative access to user messages. No online service can promise perfect security, so please avoid including private or sensitive personal details in general feedback messages.</p>
-<h2>9. Not Advice</h2>
-<p>Readings are symbolic and meant for reflection and entertainment. They do not constitute medical, psychological, financial, or legal advice.</p>
-<h2>10. Changes</h2>
-<p>If we change this policy, we will update the date at the top of this page. Material changes will be highlighted on this page.</p>
-</main><footer><div class="wrap"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a> · <a href="/">Home</a></div></footer>
-<script src="site-config.js"></script><script src="legal.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Code — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #241A2C; --ink-deep: #1B1322; --panel: #2F2338; --panel-2: #3A2C46; --hair: #4A3A56;
+    --brass: #C7A25C; --brass-dim: #9A7638; --plum: #B06C7C;
+    --text: #F4EEE3; --text-dim: #C9BFB0;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    background-image: radial-gradient(ellipse at top, var(--ink-deep) 0%, var(--ink) 60%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 22px 0; border-bottom: 1px solid var(--hair); }
+  .brand { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .brand-mark { font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--text); text-decoration: none; }
+  .brand-mark span { color: var(--brass); }
+  main { padding: 56px 0 80px; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 5vw, 40px); margin: 0 0 8px; }
+  .updated { color: var(--text-dim); font-size: 13.5px; margin-bottom: 40px; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--brass); margin: 40px 0 12px; }
+  p, li { color: var(--text-dim); font-size: 15.5px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--brass); }
+  .card { background: var(--panel); border: 1px solid var(--hair); border-radius: 12px; padding: 20px 24px; margin: 20px 0; }
+  footer { border-top: 1px solid var(--hair); padding: 30px 0 calc(30px + env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--text-dim); font-size: 12.5px; }
+  footer a { color: var(--text-dim); margin: 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="brand"><a href="index.html" class="brand-mark">Personal<span>Code</span></a></div></header>
+
+<main class="wrap">
+  <h1>Privacy Policy</h1>
+  <div class="updated">Last updated: November 2026</div>
+  <p>This page explains what happens to your information when you use Personal Code, in plain language.</p>
+
+  <h2>The free preview</h2>
+  <div class="card"><p style="margin:0;">The free reading is calculated inside your own browser. The name, birth date, birth time and birth place you type into the homepage are not sent to our servers or stored by us. A copy is kept in your browser’s temporary session storage so the checkout page can pre-fill your details, and it disappears when you close the tab.</p></div>
+
+  <h2>When you buy a code or a Seal</h2>
+  <p>Each paid product is prepared individually from your birth details, so we do need to receive and keep them. After you pay, the thank-you page asks for:</p>
+  <ul>
+    <li><strong>Your name, date of birth, birth time (if you know it) and birth place</strong> — used only to prepare your document.</li>
+    <li><strong>Your email address</strong> — used only to send your PDF and to answer questions about your order.</li>
+    <li><strong>An optional note</strong> — anything you want us to take into account.</li>
+  </ul>
+  <p>These details, together with your payment reference and the email address you gave Paystack, are stored securely with our hosting provider, Cloudflare, and are visible only to us. We keep them for as long as we need to prepare, deliver and support your document, and you can ask us to delete them at any time.</p>
+
+  <h2>Payments</h2>
+  <p>Payments are handled by Paystack on its own secure page. We never see or store your card details. We receive only confirmation that a payment succeeded, its amount and currency, and the email address you gave Paystack.</p>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>We do not sell, rent or share your information with advertisers or data brokers.</li>
+    <li>We do not use your birth details for anything beyond preparing and supporting your document.</li>
+    <li>We do not use advertising cookies or third-party analytics that build a profile on you.</li>
+  </ul>
+
+  <h2>Fonts</h2>
+  <p>Our pages load typefaces from Google Fonts, which means your browser contacts Google’s font servers when a page opens.</p>
+
+  <h2>Children</h2>
+  <p>Personal Code is intended for people aged 18 and over. We do not knowingly collect information from children. If you are buying a document for someone else, please make sure you are entitled to share their birth details.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us to show you, correct or delete the details we hold about you. Reply to the email that delivers your document, or to your Paystack receipt, and tell us what you would like done.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we will update the date at the top of this page.</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a>
+</div></footer>
+
+</body>
+</html>
