@@ -30,3 +30,10 @@ Type: one-time Payment. Amount: fixed, in USD.
 | tdp49dlj-j (Seal) | $200 | https://personalcode.org/thankyou.html?tier=seal |
 
 If prices change, edit `functions/_lib/payments.js` (amounts are in cents) and the homepage.
+
+## Branding and assets
+
+- `assets/` holds the logo icon (transparent PNG, 128/256/512), the banner used above the footer, the social share image (`og-image.jpg`, 1200x630), favicons, touch icons and `logo-full.png`.
+- `favicon.ico` sits at the site root so browsers find it automatically; `manifest.webmanifest` names the site and icons.
+- Share previews and the search logo point to `https://personalcode.org/`. If your final domain is `.com`, replace that address in `index.html` (the `canonical`, `og:` and `twitter:` lines and the JSON-LD block).
+- Palette: near-black `#07060B` page, violet glow at the top of each page, gold `#C9A55B` (taken from the logo), ivory `#F3EEE4` text. Colours are CSS variables at the top of each page.

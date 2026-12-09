@@ -4,21 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07060B">
 <title>Personal Code — Orders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#241A2C; --panel:#2F2338; --hair:#4A3A56; --brass:#C7A25C; --text:#F4EEE3; --dim:#C9BFB0; }
+  :root { --ink:#07060B; --panel:#100B18; --hair:#2E2340; --brass:#C9A55B; --text:#F3EEE4; --dim:#CFC6D4; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--ink); color:var(--text); font-family:'Inter','Segoe UI',system-ui,sans-serif; line-height:1.55; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
   h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:34px; margin:0 0 4px; }
   .sub { color:var(--dim); font-size:14px; margin-bottom:24px; }
   .bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
-  input[type=password], select { background:#1B1322; border:1px solid var(--hair); color:var(--text); border-radius:8px; padding:11px 13px; font-size:14px; font-family:inherit; }
+  input[type=password], select { background:#030207; border:1px solid var(--hair); color:var(--text); border-radius:8px; padding:11px 13px; font-size:14px; font-family:inherit; }
   input[type=password] { flex:1 1 240px; }
-  button { background:var(--brass); color:#241A2C; border:0; border-radius:8px; padding:11px 18px; font-weight:600; font-size:14px; cursor:pointer; font-family:inherit; }
+  button { background:var(--brass); color:#07060B; border:0; border-radius:8px; padding:11px 18px; font-weight:600; font-size:14px; cursor:pointer; font-family:inherit; }
   button.ghost { background:transparent; color:var(--text); border:1px solid var(--hair); }
   .order { background:var(--panel); border:1px solid var(--hair); border-radius:12px; padding:18px 20px; margin-bottom:14px; }
   .order.delivered { opacity:.55; }
@@ -34,7 +40,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Orders</h1>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px"><img src="assets/logo-icon-128.png" width="44" height="44" alt="" style="display:block"><h1 style="margin:0">Orders</h1></div>
   <div class="sub">Paid orders waiting for a document. Only visible with your admin key.</div>
   <div class="bar">
     <input type="password" id="key" placeholder="Admin key" autocomplete="off">

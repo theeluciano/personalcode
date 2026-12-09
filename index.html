@@ -3,22 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07060B">
+<meta name="description" content="Personal Code reads the pattern in your name and birth date and gives it back to you as a starting point for reflection. Start with a free two-part preview.">
+<link rel="canonical" href="https://personalcode.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Personal Code">
+<meta property="og:title" content="Personal Code: your name and birthdate already hold a pattern">
+<meta property="og:description" content="Personal Code reads the pattern in your name and birth date and gives it back to you as a starting point for reflection. Start with a free two-part preview.">
+<meta property="og:url" content="https://personalcode.org/">
+<meta property="og:image" content="https://personalcode.org/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://personalcode.org/assets/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Personal Code","url":"https://personalcode.org/","logo":"https://personalcode.org/assets/icon-512.png"}</script>
 <title>Personal Code — Discover Your Archetype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #241A2C;
-    --ink-deep: #1B1322;
-    --panel: #2F2338;
-    --panel-2: #3A2C46;
-    --hair: #4A3A56;
-    --brass: #C7A25C;
-    --brass-dim: #9A7638;
-    --plum: #B06C7C;
-    --text: #F4EEE3;
-    --text-dim: #C9BFB0;
+    --ink: #07060B;
+    --ink-deep: #030207;
+    --panel: #100B18;
+    --panel-2: #181024;
+    --hair: #2E2340;
+    --brass: #C9A55B;
+    --brass-dim: #8F7440;
+    --plum: #9B74D0;
+    --text: #F3EEE4;
+    --text-dim: #CFC6D4;
     --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
     --quote: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -31,7 +50,7 @@
   body {
     margin: 0;
     background: var(--ink);
-    background-image: radial-gradient(ellipse at top, var(--ink-deep) 0%, var(--ink) 60%);
+    background-image: radial-gradient(ellipse 90% 46% at 50% 0%, rgba(110,70,160,0.24), transparent 72%), radial-gradient(ellipse 80% 40% at 50% 100%, rgba(201,165,91,0.07), transparent 72%);
     background-attachment: fixed;
     color: var(--text);
     font-family: var(--sans);
@@ -115,14 +134,14 @@
   input:focus {
     outline: none;
     border-color: var(--brass);
-    box-shadow: 0 0 0 3px rgba(199,154,68,0.18);
+    box-shadow: 0 0 0 3px rgba(201,165,91,0.22);
   }
   input::-webkit-calendar-picker-indicator { filter: invert(0.8); }
 
   .btn {
     display: inline-block;
     background: var(--brass);
-    color: #241A2C;
+    color: #07060B;
     font-family: var(--sans);
     font-weight: 600;
     font-size: 15px;
@@ -134,7 +153,7 @@
     text-align: center;
     transition: background 120ms ease;
   }
-  .btn:hover { background: #D6AC5C; }
+  .btn:hover { background: #DDBB74; }
   .btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
   .btn-ghost {
     background: transparent;
@@ -336,7 +355,7 @@
   label.check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dim); margin: -6px 0 14px; cursor: pointer; }
   label.check input { accent-color: var(--brass); width: 16px; height: 16px; }
   input[type="time"] { width: 100%; background: var(--ink); border: 1px solid var(--hair); border-radius: 8px; padding: 13px 14px; color: var(--text); font-family: var(--sans); font-size: 15px; }
-  input[type="time"]:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(199,154,68,0.18); }
+  input[type="time"]:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(201,165,91,0.22); }
   input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
   input:disabled { opacity: .45; }
   .hint { font-size: 12.5px; color: var(--text-dim); margin: 0 0 18px; line-height: 1.5; }
@@ -355,13 +374,28 @@
   .seal-band h3 { font-size: 28px; font-weight: 500; }
   .seal-band .seal-buy .price { font-size: 36px; }
   .tier .price, .seal-band .seal-buy .price { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+
+  /* brand lockup: icon + wordmark */
+  .brand { align-items: center; }
+  .brand-mark { display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark strong { font-weight: 500; }
+  .brand-icon { width: 42px; height: 42px; display: block; flex: none; }
+
+  /* hero emblem watermark */
+  .hero { position: relative; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: -30px 0 auto 0; height: 520px; z-index: -1; pointer-events: none;
+    background: url('assets/logo-icon-512.png') no-repeat center top / min(420px, 78vw); opacity: 0.085; }
+  /* brand band above the footer */
+  .brand-band { margin-top: 64px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: #080705; }
+  .brand-band img { display: block; width: 100%; height: auto; max-height: 340px; min-height: 120px; object-fit: cover; object-position: center; }
+  @media (max-width: 520px) { .brand-tag { display: none; } .brand { justify-content: center; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="brand">
-    <a href="#" class="brand-mark" onclick="showLanding();return false;">Personal<span>Code</span></a>
+    <a href="#" class="brand-mark" onclick="showLanding();return false;"><img class="brand-icon" src="assets/logo-icon-128.png" width="42" height="42" alt=""><strong>Personal<span>Code</span></strong></a>
     <div class="brand-tag">a self-discovery reading</div>
   </div>
 </header>
@@ -484,6 +518,8 @@
     </div>
   </div>
 </section>
+
+<section class="brand-band"><img src="assets/banner.jpg" width="1600" height="535" alt="Personal Code" loading="lazy"></section>
 
 <footer>
   <div class="wrap">Personal Code offers symbolic, reflective readings drawn from numerology traditions. It is not medical, psychological, financial, or legal advice, and no reading here should be read as a certain or unavoidable outcome.</div>
