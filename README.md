@@ -37,3 +37,10 @@ If prices change, edit `functions/_lib/payments.js` (amounts are in cents) and t
 - `favicon.ico` sits at the site root so browsers find it automatically; `manifest.webmanifest` names the site and icons.
 - Share previews and the search logo point to `https://personalcode.org/`. If your final domain is `.com`, replace that address in `index.html` (the `canonical`, `og:` and `twitter:` lines and the JSON-LD block).
 - Palette: near-black `#07060B` page, violet glow at the top of each page, gold `#C9A55B` (taken from the logo), ivory `#F3EEE4` text. Colours are CSS variables at the top of each page.
+
+## Homepage structure and contact
+
+- The homepage has the free preview form (name, date of birth, gender with three options only, optional birth time and place), a short "What is Personal Code?" section covering privacy and the reflection-only promise, and the four packages. Each package shows its name and price; tapping the price opens a one-paragraph description and the buy button.
+- To change a package description, edit the paragraph inside its `pk-panel` block in `index.html`.
+- Gender is also collected on the thank-you page and stored with each order (`Male`, `Female` or `Prefer not to say`). It shows in `admin.html`.
+- Support email used throughout: personalcodesupport@gmail.com (search the files for it if it ever changes).

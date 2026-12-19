@@ -97,6 +97,15 @@
   .brand-mark { display: inline-flex; align-items: center; gap: 12px; }
   .brand-mark strong { font-weight: 500; }
   .brand-icon { width: 42px; height: 42px; display: block; flex: none; }
+
+  /* gender selector: three options only */
+  .field .lbl { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .seg label { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 8px 6px;
+    border: 1px solid var(--hair); border-radius: 12px; background: var(--ink); color: var(--text-dim); font-size: 14px; line-height: 1.25; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg label:has(input:checked) { border-color: var(--brass); color: var(--text); background: rgba(201,165,91,0.14); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -112,7 +121,7 @@
 
   <div class="card" id="problem" style="display:none;">
     <p id="problem-text" style="margin:0 0 12px;color:var(--text-dim);"></p>
-    <p style="margin:0;color:var(--text-dim);font-size:13.5px;">If you did pay and are seeing this in error, reply to your Paystack receipt email with your payment reference and we will put it right.</p>
+    <p style="margin:0;color:var(--text-dim);font-size:13.5px;">If you did pay and are seeing this in error, write to personalcodesupport@gmail.com with your payment reference and we will put it right.</p>
   </div>
 
   <form class="card" id="order" style="display:none;" novalidate>
@@ -128,7 +137,15 @@
       <label for="dob">Date of birth</label>
       <input type="date" id="dob" required>
     </div>
-    <div class="row2">
+    <div class="field">
+      <span class="lbl" id="gender-label">Gender</span>
+      <div class="seg" role="radiogroup" aria-labelledby="gender-label">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+      </div>
+    </div>
+        <div class="row2">
       <div class="field">
         <label for="btime">Birth time</label>
         <input type="time" id="btime">
@@ -293,6 +310,7 @@ async function start() {
       el('name').value = saved.name || '';
       el('dob').value = saved.dob || '';
       el('bplace').value = saved.place || '';
+      if (saved.gender) { var g = document.querySelector('input[name="gender"][value="' + saved.gender + '"]'); if (g) g.checked = true; }
       if (saved.timeUnknown) { el('btime-known').checked = false; }
       else { el('btime').value = saved.time || ''; }
       syncTime();
@@ -323,12 +341,14 @@ el('order').addEventListener('submit', async (event) => {
     name: el('name').value.trim(),
     email: el('email').value.trim(),
     dob: el('dob').value,
+    gender: (document.querySelector('input[name="gender"]:checked') || {}).value || '',
     timeKnown: known && !!el('btime').value,
     birthTime: el('btime').value,
     birthPlace: el('bplace').value.trim(),
     note: el('note').value.trim()
   };
   if (known && !el('btime').value) return fail('Please enter your birth time, or untick “I know my birth time”.');
+  if (!payload.gender) return fail('Please choose an option for gender. “Prefer not to say” is fine.');
   if (!payload.name || !payload.email || !payload.dob || !payload.birthPlace) return fail('Please fill in every field except the optional ones.');
 
   const button = el('submit');
@@ -348,7 +368,7 @@ el('order').addEventListener('submit', async (event) => {
 
   if (!data || data.ok !== true) {
     if (data && data.reason === 'invalid_fields') return fail('Please check your ' + data.fields.join(', ') + ' and try again.');
-    return fail('We could not save your details. Please try again, or reply to your Paystack receipt with your reference.');
+    return fail('We could not save your details. Please try again, or write to personalcodesupport@gmail.com with your payment reference.');
   }
 
   el('order').style.display = 'none';

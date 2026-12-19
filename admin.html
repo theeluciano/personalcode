@@ -73,7 +73,7 @@ function render() {
     top.append(prod, when);
     const dl = document.createElement('dl');
     [['Name', o.name], ['Deliver to', o.email], ['Paid with', o.paymentEmail], ['Born', o.dob],
-     ['Birth time', o.birthTime ? o.birthTime : 'Not known: use sunrise at the birth place'], ['Birth place', o.birthPlace], ['Note', o.note], ['Reference', o.reference]]
+     ['Gender', o.gender || 'Not given'], ['Birth time', o.birthTime ? o.birthTime : 'Not known: use sunrise at the birth place'], ['Birth place', o.birthPlace], ['Note', o.note], ['Reference', o.reference]]
       .forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = text(v) || '—'; dl.append(dt, dd); });
     const actions = document.createElement('div'); actions.className = 'actions';
     const copy = document.createElement('button'); copy.className = 'ghost'; copy.textContent = 'Copy details';
