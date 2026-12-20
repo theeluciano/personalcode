@@ -44,3 +44,7 @@ If prices change, edit `functions/_lib/payments.js` (amounts are in cents) and t
 - To change a package description, edit the paragraph inside its `pk-panel` block in `index.html`.
 - Gender is also collected on the thank-you page and stored with each order (`Male`, `Female` or `Prefer not to say`). It shows in `admin.html`.
 - Support email used throughout: personalcodesupport@gmail.com (search the files for it if it ever changes).
+
+## Theme
+
+The wallpaper is two original line-art tiles (`assets/pattern-violet.svg`, `assets/pattern-bronze.svg`) laid over the black page by `assets/theme.css`, violet fading out toward the bottom and bronze fading in. To soften or strengthen it, change the two `opacity` values in `assets/theme.css`; to remove it, delete the `theme.css` link line from the four pages.
