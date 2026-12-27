@@ -106,6 +106,21 @@
   .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
   .seg label:has(input:checked) { border-color: var(--brass); color: var(--text); background: rgba(201,165,91,0.14); }
   .seg label:has(input:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  /* one-tap document creation */
+  .gen-title { font-family: var(--serif); font-size: 26px; margin: 0 0 6px; }
+  .gen-sub { margin: 0 0 14px; color: var(--text-dim); font-size: 15px; }
+  .steps { list-style: none; margin: 16px 0 14px; padding: 0; }
+  .steps li { position: relative; padding: 9px 0 9px 30px; color: var(--text-dim); font-size: 15px; opacity: .6; }
+  .steps li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--hair); }
+  .steps li.active { opacity: 1; color: var(--text); }
+  .steps li.active::before { border-color: var(--brass); background: var(--brass); animation: pulse 1.3s ease-in-out infinite; }
+  .steps li.done { opacity: 1; color: var(--brass); }
+  .steps li.done::before { border-color: var(--brass); background: var(--brass); }
+  .bar { height: 5px; background: var(--hair); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 6%; background: linear-gradient(90deg, var(--brass-dim), var(--brass)); transition: width 1.2s ease; }
+  .gen-note { margin: 12px 0 0; font-size: 13px; color: var(--text-dim); }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,165,91,.5); } 50% { box-shadow: 0 0 0 7px rgba(201,165,91,0); } }
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 </head>
@@ -132,7 +147,7 @@
     </div>
     <div class="field">
       <label for="email">Email address for your PDF</label>
-      <input type="email" id="email" autocomplete="email" required>
+      <input type="email" id="email" autocomplete="email">
     </div>
     <div class="field">
       <label for="dob">Date of birth</label>
@@ -166,6 +181,29 @@
     <button class="btn" type="submit" id="submit">Send my details</button>
   </form>
 
+  <div class="card" id="gen" style="display:none;">
+    <div class="gen-title" id="gen-title">Creating your document</div>
+    <p class="gen-sub" id="gen-sub">This usually takes about a minute. Please keep this page open.</p>
+    <div id="gen-run">
+      <ol class="steps" id="steps">
+        <li data-s="calculating">Calculating your chart and numbers</li>
+        <li data-s="writing">Writing your reading</li>
+        <li data-s="designing">Designing your PDF</li>
+      </ol>
+      <div class="bar"><div class="bar-fill" id="bar"></div></div>
+      <p class="gen-note" id="gen-slow" style="display:none;">This is taking longer than usual. Your document is still being made. You can leave this page open, or come back to it later from your payment link.</p>
+    </div>
+    <div id="gen-done" style="display:none;">
+      <a class="btn" id="dl" href="#" download>Download my PDF</a>
+      <p class="gen-note">Your PDF is also saved for you. If you lose the file, open this same page again from your payment link and download it again.</p>
+    </div>
+    <div id="gen-fail" style="display:none;">
+      <p id="gen-fail-text"></p>
+      <button class="btn" type="button" id="retry" style="display:none;">Try again</button>
+    </div>
+    <p class="gen-note" id="gen-ref"></p>
+  </div>
+
   <div class="card done" id="done" style="display:none;">
     <h2>Your details are in.</h2>
     <p id="done-text"></p>
@@ -176,7 +214,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Personal Code offers reflective readings drawn from astrology and numerology traditions. It is not medical, psychological, financial, or legal advice.</div>
+  <div class="wrap">Personal Code offers symbolic, reflective readings. It is not medical, psychological, financial, or legal advice.</div>
   <div class="wrap" style="margin-top:10px;"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a></div>
 </footer>
 
@@ -285,6 +323,111 @@ function shareMoon(sign){
 }
 
 
+
+const AUTO = tierKey !== 'seal';
+let pollTimer = null, pollStartedAt = 0, pollErrors = 0, generationStarted = false;
+const STAGES = ['calculating', 'writing', 'designing'];
+
+function showGen() {
+  el('order').style.display = 'none';
+  el('gen').style.display = 'block';
+  el('title').textContent = 'Creating your ' + product;
+  el('lead').textContent = '';
+  el('gen-ref').textContent = 'Payment reference: ' + reference;
+  if (!pollStartedAt) pollStartedAt = Date.now();
+}
+
+function stageUi(stage) {
+  const idx = STAGES.indexOf(stage);
+  document.querySelectorAll('#steps li').forEach((li, i) => {
+    li.className = idx === -1 ? (i === 0 ? 'active' : '') : (i < idx ? 'done' : i === idx ? 'active' : '');
+  });
+  el('bar').style.width = (idx === -1 ? 8 : 12 + (idx + 1) * 26) + '%';
+}
+
+function genFail(text, canRetry) {
+  el('gen-run').style.display = 'none';
+  el('gen-done').style.display = 'none';
+  el('gen-fail').style.display = 'block';
+  el('gen-fail-text').textContent = text;
+  el('retry').style.display = canRetry ? 'inline-block' : 'none';
+}
+
+function manualFallback(emailText) {
+  // The reading service is not reachable: keep the old promise so nobody is left stuck.
+  el('gen').style.display = 'none';
+  el('title').textContent = 'All set.';
+  el('lead').textContent = '';
+  el('done-text').textContent = 'Your ' + product + ' is being prepared from your birth details. ' + (emailText || 'We will email the PDF to you as soon as it is ready.');
+  el('done-ref').textContent = 'Payment reference: ' + reference;
+  el('done').style.display = 'block';
+}
+
+function handleJob(j) {
+  if (!j || j.ok !== true) {
+    pollErrors += 1;
+    if (pollErrors >= 6) return manualFallback('If it does not arrive within a few hours, write to personalcodesupport@gmail.com with your payment reference.');
+    return schedulePoll();
+  }
+  pollErrors = 0;
+  if (j.status === 'done') {
+    el('gen-run').style.display = 'none';
+    el('gen-fail').style.display = 'none';
+    el('gen-done').style.display = 'block';
+    el('gen-title').textContent = 'Your ' + product + ' is ready';
+    el('gen-sub').textContent = '';
+    el('title').textContent = 'Your document is ready.';
+    el('dl').href = '/api/download?reference=' + encodeURIComponent(reference);
+    return;
+  }
+  if (j.status === 'failed') {
+    if ((j.attempts || 0) >= 3) return genFail('We could not finish your document. Your payment and details are safe. Please write to personalcodesupport@gmail.com with your payment reference and we will put it right.', false);
+    return genFail('We could not finish your document this time. Your payment and details are safe. Tap the button to try again.', true);
+  }
+  stageUi(j.stage);
+  if (Date.now() - pollStartedAt > 4 * 60 * 1000) el('gen-slow').style.display = 'block';
+  schedulePoll();
+}
+
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  pollTimer = setTimeout(pollJob, 2500);
+}
+
+async function fetchJob() {
+  try {
+    const res = await fetch('/api/job?reference=' + encodeURIComponent(reference), { cache: 'no-store' });
+    return await res.json();
+  } catch (err) {
+    return null;
+  }
+}
+
+async function pollJob() {
+  handleJob(await fetchJob());
+}
+
+async function startGeneration(retry) {
+  showGen();
+  el('gen-fail').style.display = 'none';
+  el('gen-run').style.display = 'block';
+  stageUi(null);
+  let data;
+  try {
+    const res = await fetch('/api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reference, retry: retry === true }) });
+    data = await res.json();
+  } catch (err) {
+    data = null;
+  }
+  if (!data || data.ok !== true) {
+    if (!data || ['engine_not_configured', 'engine_unreachable', 'engine_error'].includes(data.reason)) return manualFallback();
+    return genFail('We could not start your document. Please write to personalcodesupport@gmail.com with your payment reference.', false);
+  }
+  generationStarted = true;
+  handleJob({ ok: true, status: data.status, stage: data.stage, error: data.error, attempts: 0 });
+}
+el('retry').addEventListener('click', () => { pollStartedAt = Date.now(); startGeneration(true); });
+
 async function start() {
   if (!product) return showProblem('This link is missing a valid product.');
   if (!reference) return showProblem('This link is missing the payment reference from Paystack.');
@@ -302,7 +445,19 @@ async function start() {
 
   el('tag').textContent = product;
   el('title').textContent = 'Thank you. Your payment is confirmed.';
-  el('lead').textContent = 'Tell us where and when you were born, and where to send your PDF.';
+  if (AUTO) {
+    const existing = await fetchJob();
+    if (existing && existing.ok === true && existing.status && existing.status !== 'none') {
+      pollStartedAt = Date.now();
+      showGen();
+      return handleJob(existing);
+    }
+    el('lead').textContent = 'Check your details, then tap once. Your document will be created here and you can download it straight away.';
+    el('submit').textContent = 'Create my document';
+    document.querySelector('label[for="email"]').textContent = 'Email (optional)';
+  } else {
+    el('lead').textContent = 'Tell us where and when you were born, and where to send your PDF.';
+  }
   el('order').style.display = 'block';
 
   try {
@@ -350,28 +505,32 @@ el('order').addEventListener('submit', async (event) => {
   };
   if (known && !el('btime').value) return fail('Please enter your birth time, or untick “I know my birth time”.');
   if (!payload.gender) return fail('Please choose an option for gender. “Prefer not to say” is fine.');
-  if (!payload.name || !payload.email || !payload.dob || !payload.birthPlace) return fail('Please fill in every field except the optional ones.');
+  if (!payload.name || (!AUTO && !payload.email) || !payload.dob || !payload.birthPlace) return fail('Please fill in every field except the optional ones.');
 
   const button = el('submit');
   button.disabled = true;
-  button.textContent = 'Sending…';
+  button.textContent = AUTO ? 'Creating…' : 'Sending…';
   let data;
   try {
     const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     data = await res.json();
   } catch (err) {
     button.disabled = false;
-    button.textContent = 'Send my details';
+    button.textContent = AUTO ? 'Create my document' : 'Send my details';
     return fail('We could not send your details. Please try again.');
   }
   button.disabled = false;
-  button.textContent = 'Send my details';
+  button.textContent = AUTO ? 'Create my document' : 'Send my details';
 
   if (!data || data.ok !== true) {
     if (data && data.reason === 'invalid_fields') return fail('Please check your ' + data.fields.join(', ') + ' and try again.');
     return fail('We could not save your details. Please try again, or write to personalcodesupport@gmail.com with your payment reference.');
   }
 
+  if (AUTO) {
+    pollStartedAt = Date.now();
+    return startGeneration(false);
+  }
   el('order').style.display = 'none';
   el('title').textContent = 'All set.';
   el('lead').textContent = '';

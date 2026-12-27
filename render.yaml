@@ -1,0 +1,22 @@
+# Render blueprint: New + > Blueprint > pick this repository. Fill the two secrets when asked.
+services:
+  - type: web
+    name: personalcode-engine
+    runtime: docker
+    plan: standard            # 2 GB memory: the PDF step needs more than the smallest plans offer
+    healthCheckPath: /healthz
+    disk:
+      name: documents
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ENGINE_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
+      - key: WORKERS
+        value: "1"
+      - key: GEO_USER_AGENT
+        value: PersonalCode/1.0 (personalcodesupport@gmail.com)

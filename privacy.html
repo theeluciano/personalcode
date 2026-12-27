@@ -77,10 +77,19 @@
   <p>Each paid product is prepared individually from your birth details, so we do need to receive and keep them. After you pay, the thank-you page asks for:</p>
   <ul>
     <li><strong>Your name, date of birth, gender (Male, Female or Prefer not to say), birth time (if you know it) and birth place</strong> — used only to prepare your document.</li>
-    <li><strong>Your email address</strong> — used only to send your PDF and to answer questions about your order.</li>
+    <li><strong>Your email address</strong> — optional for Core, Signature and Deep Code (we already hold the email you paid with), and used only to answer questions about your order and, for the Seal, to send your PDF.</li>
     <li><strong>An optional note</strong> — anything you want us to take into account.</li>
   </ul>
   <p>These details, together with your payment reference and the email address you gave Paystack, are stored securely with our hosting provider, Cloudflare, and are visible only to us. We keep them for as long as we need to prepare, deliver and support your document, and you can ask us to delete them at any time.</p>
+
+  <h2>How your document is made</h2>
+  <p>Core Code, Signature Code and Deep Code are created automatically. To do that we use a few services, and we share with each only what it needs:</p>
+  <ul>
+    <li><strong>Our reading server</strong> receives your name, date of birth, gender, birth time and birth place to calculate your chart and numbers and to build your PDF. It keeps your finished document so you can download it again.</li>
+    <li><strong>Anthropic, the company behind the Claude writing assistant,</strong> receives your <em>first name only</em>, your date of birth and the calculated results (signs, numbers and dates) so it can write the words of your reading. It does not receive your email address, payment details or full name.</li>
+    <li><strong>Public map services</strong> (OpenStreetMap and Open-Meteo) receive the birth place you typed, only to find its coordinates and time zone.</li>
+  </ul>
+  <p>None of these services is used to advertise to you. If you would like your stored document and details deleted, write to <a href="mailto:personalcodesupport@gmail.com">personalcodesupport@gmail.com</a> with your payment reference.</p>
 
   <h2>Payments</h2>
   <p>Payments are handled by Paystack on its own secure page. We never see or store your card details. We receive only confirmation that a payment succeeded, its amount and currency, and the email address you gave Paystack.</p>

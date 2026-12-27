@@ -1,0 +1,11 @@
+pyswisseph>=2.10
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+jsonschema>=4.21
+anthropic>=0.40
+timezonefinder>=6.5
+geopy>=2.4
+httpx>=0.27
+pypdf>=4.0
+playwright==1.63.0

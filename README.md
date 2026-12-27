@@ -48,3 +48,12 @@ If prices change, edit `functions/_lib/payments.js` (amounts are in cents) and t
 ## Theme
 
 The wallpaper is two original line-art tiles (`assets/pattern-violet.svg`, `assets/pattern-bronze.svg`) laid over the black page by `assets/theme.css`, violet fading out toward the bottom and bronze fading in. To soften or strengthen it, change the two `opacity` values in `assets/theme.css`; to remove it, delete the `theme.css` link line from the four pages.
+
+## Automatic documents (Core, Signature, Deep)
+
+Three more functions power the one-tap flow: `functions/api/generate.js` (start), `job.js` (progress) and `download.js` (the PDF). They need two more settings in Cloudflare (Settings > Variables and Secrets):
+
+- `ENGINE_URL`: the address of the reading service (no slash at the end).
+- `ENGINE_KEY`: the shared secret, the same value as on the service.
+
+Without them the thank-you page quietly falls back to the old "we are preparing your document" message, so you can deploy the site first. The Seal always stays manual. The setup for the reading service is in the engine package's README.
